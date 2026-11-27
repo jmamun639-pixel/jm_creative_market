@@ -5,7 +5,9 @@ const im=v=>v&&IMG.test(v)&&v.length<450000?v:null;
 async function sign(env,m){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(env.SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign']);return [...new Uint8Array(await crypto.subtle.sign('HMAC',k,new TextEncoder().encode(m)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 async function authed(rq,env){const m=(rq.headers.get('cookie')||'').match(/jm=(\d+)\.([a-f0-9]+)/);return !!(m&&+m[1]>Date.now()&&m[2]===await sign(env,m[1]))}
 export async function onRequest({request:rq,env,params}){
-const p=params.path||[],m=rq.method,db=env.DB;
+const raw=params.path||'';
+const p=Array.isArray(raw)?raw:String(raw).split('/').filter(Boolean);
+const m=rq.method,db=env.DB;
 const b=(m==='POST')?await rq.json().catch(()=>({})):{};
 const q=(s,...a)=>db.prepare(s).bind(...a);
 const all=async(s,...a)=>(await q(s,...a).all()).results;
