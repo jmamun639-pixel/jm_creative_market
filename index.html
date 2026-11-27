@@ -1,0 +1,54 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JM Creative Market | আপনার পণ্য, নতুন পরিচয়ে</title>
+<meta name="description" content="JM Creative Market – পণ্য কেনাবেচা ও ক্রিয়েটিভ সার্ভিস: গ্রাফিক ডিজাইন, ভিডিও বিজ্ঞাপন, প্রোডাক্ট ফটো এডিটিং।">
+<meta property="og:title" content="JM Creative Market"><meta property="og:description" content="আপনার পণ্য, নতুন পরিচয়ে।">
+<style>
+:root{--g:#d4af37;--bg:#0b0b0b;--c:#161616;--t:#f3ead2}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,'Noto Sans Bengali',sans-serif;line-height:1.6}
+a{color:var(--g);text-decoration:none}header{position:sticky;top:0;background:#000d;backdrop-filter:blur(8px);border-bottom:1px solid #d4af3744;z-index:9}
+nav{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;max-width:1100px;margin:auto}nav b{color:var(--g);font-size:1.15rem;margin-right:auto}nav a{font-size:.9rem}
+main{max-width:1100px;margin:auto;padding:14px}h1,h2{color:var(--g)}.hero{border:1px solid #d4af3755;border-radius:14px;padding:28px 18px;background:linear-gradient(135deg,#000,#1d1708) center/cover;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.card{background:var(--c);border:1px solid #d4af3733;border-radius:12px;overflow:hidden;color:var(--t)}.card img,.ph{width:100%;aspect-ratio:1;object-fit:cover;background:#2a2411;display:block}
+.card div{padding:8px 10px}.card small{opacity:.7}.price{color:var(--g);font-weight:700}
+input,select,textarea,button{font:inherit;padding:10px;border-radius:8px;border:1px solid #d4af3766;background:#111;color:var(--t);width:100%;margin:4px 0}button,.btn{background:var(--g);color:#000;font-weight:700;border:0;cursor:pointer;display:inline-block;padding:10px 16px;border-radius:8px;width:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}.ad{min-height:60px;margin:14px 0;text-align:center;opacity:.9}
+.fl{position:fixed;right:12px;bottom:14px;display:flex;flex-direction:column;gap:8px;z-index:20}.fl a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;box-shadow:0 2px 10px #000}
+footer{text-align:center;padding:24px;opacity:.7;font-size:.85rem}.msg{color:var(--g)}.pd{display:grid;gap:16px}@media(min-width:700px){.pd{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}}
+</style></head><body>
+<header><nav><b>JM Creative Market</b><a href="#/">হোম/Home</a><a href="#/services">সার্ভিস</a><a href="#/portfolio">Portfolio</a><a href="#/sell">বিক্রি করুন</a><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#" id="lg">EN</a></nav></header>
+<main id="app"></main>
+<div class="fl"><a style="background:#25D366" href="https://wa.me/8801707071306" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a style="background:#c0392b" href="mailto:jmamun639@gmail.com" aria-label="Email">@</a></div>
+<footer>© JM Creative Market · <a href="#/privacy">Privacy Policy</a> · <a href="#/terms">Terms &amp; Conditions</a></footer>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let L=localStorage.getItem('l')||'bn';const WA='https://wa.me/8801707071306';
+const D={bn:{tag:'আপনার পণ্য, নতুন পরিচয়ে।',search:'পণ্য বা লোকেশন খুঁজুন',all:'সব ক্যাটাগরি',go:'খুঁজুন',none:'কোনো পণ্য পাওয়া যায়নি',wa:'WhatsApp-এ যোগাযোগ',seller:'বিক্রেতা',send:'পাঠান',done:'ধন্যবাদ! আমরা শীঘ্রই যোগাযোগ করব।',name:'নাম',phone:'ফোন/WhatsApp',price:'দাম',loc:'লোকেশন',desc:'বিবরণ',cat:'ক্যাটাগরি',pname:'পণ্যের নাম',photo:'ছবি'},
+en:{tag:'Your product, with a new identity.',search:'Search product or location',all:'All categories',go:'Search',none:'No products found',wa:'Contact on WhatsApp',seller:'Seller',send:'Send',done:'Thank you! We will contact you soon.',name:'Name',phone:'Phone/WhatsApp',price:'Price',loc:'Location',desc:'Description',cat:'Category',pname:'Product name',photo:'Photo'}};
+const t=k=>D[L][k],api=(p,o)=>fetch('/api/'+p,o).then(r=>r.json());
+const ad='<div class="ad"><!-- Adsterra: এখানে আপনার Adsterra ব্যানার কোড বসান --></div>';
+const small=f=>new Promise(r=>{if(!f)return r(null);const i=new Image();i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);r(c.toDataURL('image/webp',.75))};i.src=URL.createObjectURL(f)});
+const card=p=>`<a class="card" href="#/p/${p.id}"><img loading="lazy" src="/api/img/p/${p.id}" alt="${E(p.name)}" onerror="this.outerHTML='<div class=ph></div>'"><div><b>${E(p.name)}</b><br><span class="price">${E(p.price)}</span><br><small>📍 ${E(p.location)}</small></div></a>`;
+const page=(h)=>$('#app').innerHTML=h+ad;
+async function home(){const [s,c]=await Promise.all([api('settings'),api('cats')]);
+page(`<div class="hero" ${s.banner_img?`style="background-image:linear-gradient(#000a,#000a),url(/api/banner)"`:''}><h1>${E(s.banner_title||'JM Creative Market')}</h1><p>${E(s.banner_sub||t('tag'))}</p></div>
+<div class="row"><input id="q" placeholder="${t('search')}"><select id="cs"><option value="">${t('all')}</option>${c.map(x=>`<option>${E(x)}</option>`).join('')}</select><button id="go">${t('go')}</button></div><div id="list" class="grid"></div>`);
+const load=async()=>{const r=await api(`products?q=${encodeURIComponent($('#q').value)}&cat=${encodeURIComponent($('#cs').value||'%')}`);$('#list').innerHTML=r.length?r.map(card).join(''):`<p>${t('none')}</p>`};
+$('#go').onclick=load;$('#q').onkeydown=e=>e.key==='Enter'&&load();$('#cs').onchange=load;load()}
+async function prod(id){const p=await api('product/'+id);if(!p.id)return page('<p>'+t('none')+'</p>');document.title=p.name+' | JM Creative Market';
+page(`<div class="pd"><img style="width:100%;border-radius:12px" src="/api/img/p/${p.id}" alt="${E(p.name)}" onerror="this.remove()"><div><h1>${E(p.name)}</h1><p class="price" style="font-size:1.4rem">${E(p.price)}</p><p>📍 ${E(p.location)} · ${E(p.category)}</p><p>${E(p.description)}</p><p><b>${t('seller')}:</b> ${E(p.seller_name)}</p><a class="btn" target="_blank" rel="noopener" href="${WA}?text=${encodeURIComponent('Hello, I am interested in: '+p.name+' ('+location.href+')')}">${t('wa')}</a></div></div>`)}
+function form(fs,sub,cb){return `<form id="f">${fs}<button>${t('send')}</button><p class="msg" id="m"></p></form>`}
+async function sell(){const c=await api('cats');page(`<h1>বিক্রেতা রেজিস্ট্রেশন / Sell with us</h1><p>পণ্য জমা দিন; যাচাইয়ের পর প্রকাশ করা হবে।</p><form id="f"><input name="seller_name" placeholder="${t('name')}" required><input name="seller_phone" placeholder="${t('phone')}" required><input name="name" placeholder="${t('pname')}" required><div class="row"><input name="price" placeholder="${t('price')}"><input name="location" placeholder="${t('loc')}"></div><select name="category">${c.map(x=>`<option>${E(x)}</option>`).join('')}</select><textarea name="description" rows="4" placeholder="${t('desc')}"></textarea><label>${t('photo')}<input type="file" id="ph" accept="image/*"></label><button>${t('send')}</button><p class="msg" id="m"></p></form>`);
+$('#f').onsubmit=async e=>{e.preventDefault();const b=Object.fromEntries(new FormData(e.target));delete b.undefined;b.image=await small($('#ph').files[0]);const r=await api('submit',{method:'POST',body:JSON.stringify(b)});$('#m').textContent=r.ok?t('done'):r.error;if(r.ok)e.target.reset()}}
+function contact(){page(`<h1>Contact Us</h1><p>WhatsApp: <a href="${WA}">01707071306</a><br>Email: <a href="mailto:jmamun639@gmail.com">jmamun639@gmail.com</a></p><form id="f"><input name="name" placeholder="${t('name')}" required><input name="phone" placeholder="${t('phone')}"><textarea name="message" rows="4" required></textarea><button>${t('send')}</button><p class="msg" id="m"></p></form>`);
+$('#f').onsubmit=async e=>{e.preventDefault();const r=await api('inquiry',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});$('#m').textContent=r.ok?t('done'):r.error;if(r.ok)e.target.reset()}}
+async function port(){const r=await api('portfolio');page(`<h1>Portfolio</h1><div class="grid">${r.map(x=>`<div class="card"><img loading="lazy" src="/api/img/f/${x.id}" alt="${E(x.title)}"><div><b>${E(x.title)}</b><br><small>${E(x.type)}</small></div></div>`).join('')||'<p>শীঘ্রই আসছে</p>'}</div>`)}
+const svc=[['Graphic Design','লোগো, ব্যানার, পোস্টার, সোশ্যাল মিডিয়া ডিজাইন'],['Video Advertisement','পণ্যের প্রচারের জন্য ছোট বিজ্ঞাপন ভিডিও'],['Product Photo Editing','ব্যাকগ্রাউন্ড রিমুভ, কালার কারেকশন, রিটাচ']];
+const T={services:()=>page(`<h1>Creative Services</h1><div class="grid">${svc.map(s=>`<div class="card"><div><h3>${s[0]}</h3><p>${s[1]}</p><a class="btn" target="_blank" href="${WA}?text=${encodeURIComponent('I want: '+s[0])}">অর্ডার / Order</a></div></div>`).join('')}</div>`),
+about:()=>page('<h1>About Us</h1><p>JM Creative Market একটি পাবলিক মার্কেটপ্লেস, যেখানে ছোট ব্যবসায়ী ও বিক্রেতারা তাদের পণ্য প্রদর্শন করতে পারেন এবং ক্রিয়েটিভ সার্ভিস নিতে পারেন। আমাদের লক্ষ্য: আপনার পণ্য, নতুন পরিচয়ে।</p>'),
+privacy:()=>page('<h1>Privacy Policy</h1><p>আমরা শুধু যোগাযোগ ও পণ্য প্রদর্শনের জন্য আপনার দেওয়া নাম, ফোন, ইমেইল ও বার্তা সংগ্রহ করি। আপনার তথ্য তৃতীয় পক্ষের কাছে বিক্রি করা হয় না। বিজ্ঞাপন নেটওয়ার্ক (যেমন Adsterra) কুকি ব্যবহার করতে পারে। তথ্য মুছতে চাইলে jmamun639@gmail.com-এ যোগাযোগ করুন।</p>'),
+terms:()=>page('<h1>Terms &amp; Conditions</h1><p>১) বিক্রেতা তার পণ্যের তথ্যের জন্য দায়ী। ২) আমরা অনুপযুক্ত বা অবৈধ পণ্য সরিয়ে ফেলার অধিকার রাখি। ৩) ক্রেতা-বিক্রেতার লেনদেনের দায় JM Creative Market বহন করে না; কেনার আগে যাচাই করুন। ৪) নিয়ম যেকোনো সময় পরিবর্তন হতে পারে।</p>'),
+sell,contact,portfolio:port};
+function route(){const h=location.hash.slice(2).split('/');document.documentElement.lang=L;document.title='JM Creative Market | '+t('tag');scrollTo(0,0);
+h[0]==='p'?prod(h[1]):(T[h[0]]||home)()}
+$('#lg').onclick=e=>{e.preventDefault();L=L==='bn'?'en':'bn';localStorage.setItem('l',L);$('#lg').textContent=L==='bn'?'EN':'বাং';route()};
+addEventListener('hashchange',route);route();
+</script></body></html>
