@@ -28,3 +28,4 @@ async function port(){const r=await fetch('/api/portfolio').then(r=>r.json());V(
 $('#pa').onclick=async()=>{await A('admin/portfolio','POST',{title:$('#pt').value,type:$('#py').value,image:await small($('#pi').files[0])});port()};document.querySelectorAll('[data-p]').forEach(x=>x.onclick=async()=>{await A('admin/portfolio/'+x.dataset.p,'DELETE');port()})}
 function ban(){V(`<div class="b"><input id="bt" placeholder="Banner title"><input id="bs" placeholder="Banner subtitle"><input type="file" id="bi" accept="image/*"><button id="bb">Save banner</button></div>`);$('#bb').onclick=async()=>{await A('admin/settings','POST',{banner_title:$('#bt').value,banner_sub:$('#bs').value,banner_img:await small($('#bi').files[0])});alert('Saved')}}
 </script></body></html>
+Deployment update - November 28, 2026
