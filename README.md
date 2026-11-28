@@ -1,2 +1,2 @@
 # jm_creative_market
-jm creative Market website project 
+jm creative Market website project.
