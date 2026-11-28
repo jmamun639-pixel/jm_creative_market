@@ -14,9 +14,9 @@ const all=async(s,...a)=>(await q(s,...a).all()).results;
 const url=new URL(rq.url);
 try{
 // ---------- public ----------
-if(m==='GET'&&p[0]==='products'){const t=`%${url.searchParams.get('q')||''}%`,c=url.searchParams.get('cat')||'%';
-return J(await all("SELECT id,name,price,location,category FROM products WHERE visible=1 AND (name LIKE ? OR location LIKE ?) AND category LIKE ? ORDER BY id DESC LIMIT 100",t,t,c))}
-if(m==='GET'&&p[0]==='product')return J(await q("SELECT id,name,price,location,category,description,seller_name,seller_phone FROM products WHERE id=? AND visible=1",p[1]).first()||{},200);
+if(m==='GET'&&p[0]==='products'){const t=`%${url.searchParams.get('q')||''}%`,c=`%${url.searchParams.get('cat')||''}%`;
+return J(await all("SELECT id,name,price,location,category,CASE WHEN image IS NOT NULL AND image!='' THEN '/api/img/p/'||id ELSE '' END AS image FROM products WHERE visible=1 AND (name LIKE ? OR location LIKE ? OR category LIKE ?) AND category LIKE ? ORDER BY id DESC",t,t,t,c))}
+if(m==='GET'&&p[0]==='product')return J(await q("SELECT id,name,price,location,category,description,seller_name,seller_email,seller_phone,seller_id,created,CASE WHEN image IS NOT NULL AND image!='' THEN '/api/img/p/'||id ELSE '' END AS image FROM products WHERE id=?",p[1]).first())
 if(m==='GET'&&p[0]==='cats')return J((await all("SELECT name FROM categories ORDER BY rowid")).map(r=>r.name));
 if(m==='GET'&&p[0]==='portfolio')return J(await all("SELECT id,title,type FROM portfolio ORDER BY id DESC"));
 if(m==='GET'&&p[0]==='settings'){const r=await all("SELECT k,v FROM settings WHERE k IN('banner_title','banner_sub','banner_img')");const o={};r.forEach(x=>o[x.k]=x.k==='banner_img'?1:x.v);return J(o)}
