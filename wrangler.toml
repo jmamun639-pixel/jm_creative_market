@@ -1,3 +1,8 @@
 name = "jm-creative-market"
 compatibility_date = "2024-09-01"
 pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jm-market-db"
+database_id = "b358b144-98e6-4413-a464-4fca76b848be"
