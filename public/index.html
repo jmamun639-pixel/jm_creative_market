@@ -8,6 +8,60 @@
 :root{--green:#123d2b;--green2:#1d5b3d;--cream:#f7f3e8;--gold:#c9a44b;--ink:#1c2821;--muted:#68756c;--white:#fff;--line:#e5e1d7}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1180px;margin:auto;padding:0 16px}.top{background:var(--green);color:#fff;padding:12px 0;font-size:14px}.top .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.head{display:flex;align-items:center;gap:18px;padding:14px 0}.brand{font-weight:900;color:var(--green);font-size:21px;white-space:nowrap}.brand small{display:block;font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.4px}.search{display:flex;flex:1;min-width:160px}.search input{flex:1;min-width:0;border:1px solid var(--line);padding:12px;border-radius:12px 0 0}.search button{border:0;background:var(--gold);padding:0 18px;border-radius:0 12px 12px;color:#17291e;font-weight:700}.nav{display:flex;gap:8px;overflow:auto;padding:0 0 12px}.nav button{white-space:nowrap;background:transparent;border:1px solid var(--line);padding:8px 13px;border-radius:30px;color:var(--green);font-weight:650}.nav button:hover{background:var(--green);color:#fff}.hero{margin:22px auto;background:linear-gradient(125deg,#123e2b,#226345);border-radius:22px;color:#fff;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;overflow:hidden}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:0 0 14px}.hero p{color:#e2eadf;line-height:1.7}.hero .heroArt{font-size:clamp(70px,13vw,140px);text-align:center;filter:drop-shadow(0 15px 10px #0003)}.btn{display:inline-block;background:var(--gold);border:0;color:#183324;padding:11px 17px;border-radius:10px;font-weight:800;margin:5px 6px 0 0}.btn.alt{background:#fff;color:var(--green)}.section{padding:24px 0}.section h2{margin:0 0 6px;font-size:25px;color:var(--green)}.sub{color:var(--muted);margin:0 0 16px}.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.cat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;transition:.2s}.cat:hover{transform:translateY(-3px);border-color:var(--gold)}.cat .emoji{font-size:30px;display:block;margin-bottom:7px}.cat strong{font-size:14px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.product{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden}.product img{width:100%;height:180px;object-fit:cover;background:#eee}.product .pbody{padding:12px}.product h3{font-size:15px;margin:0 0 7px}.price{font-weight:900;color:var(--green2)}.muted{color:var(--muted);font-size:13px}.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{border-radius:16px;padding:22px;background:#fff;border:1px solid var(--line)}.tile h3{margin:0 0 8px;color:var(--green)}.banner{background:#e9e2cf;border-radius:18px;padding:25px;margin:12px 0;display:flex;justify-content:space-between;gap:18px;align-items:center}.banner.green{background:var(--green);color:white}.banner p{margin:6px 0;color:inherit;opacity:.82}.formbox{max-width:650px;background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}.formbox label{display:block;font-weight:700;margin:12px 0 5px}.formbox input,.formbox textarea,.formbox select{width:100%;border:1px solid var(--line);border-radius:9px;padding:11px}.formbox textarea{min-height:110px}.footer{background:#102e21;color:#e7eee7;margin-top:30px;padding:28px 0}.footergrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:18px}.footer a{color:#f2d887}.mobilebar{display:none}#content{min-height:250px}.empty{padding:32px;text-align:center;color:var(--muted);background:white;border:1px dashed var(--line);border-radius:14px}.toast{padding:12px;border-radius:10px;background:#e8f3e9;color:#245536;margin:12px 0;display:none}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.cats{grid-template-columns:repeat(2,1fr)}.tiles{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.heroArt{display:none}.footergrid{grid-template-columns:1fr}.head{flex-wrap:wrap}.search{order:3;flex-basis:100%}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:20;justify-content:space-around;padding:8px}.mobilebar button{border:0;background:transparent;color:var(--green);font-weight:700}.footer{padding-bottom:75px}}
 </style>
+  /* JM Creative Market - Premium Hero Design */
+.hero{
+  position:relative;
+  margin:24px auto;
+  background:linear-gradient(135deg,#123d2b,#205c40,#34734e);
+  border-radius:26px;
+  color:#fff;
+  padding:clamp(28px,5vw,60px);
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:25px;
+  align-items:center;
+  overflow:hidden;
+  min-height:320px;
+  box-shadow:0 15px 35px rgba(18,61,43,.15);
+}
+.hero h1{
+  font-size:clamp(30px,5vw,48px);
+  line-height:1.25;
+  margin:0 0 18px;
+  font-weight:900;
+}
+.hero p{
+  color:#e8efe8;
+  line-height:1.9;
+  font-size:16px;
+  max-width:520px;
+}
+.heroArt{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(100px,15vw,170px);
+  background:radial-gradient(circle,#e9d49b55,transparent 70%);
+  border-radius:50%;
+}
+.hero .btn{
+  padding:13px 20px;
+  border-radius:12px;
+}
+@media(max-width:800px){
+  .hero{
+    grid-template-columns:1fr;
+    min-height:auto;
+    padding:30px 22px;
+  }
+  .heroArt{
+    font-size:90px;
+    display:flex;
+  }
+  .hero h1{
+    font-size:32px;
+  }
+}
 </head>
 <body>
 <div class="top"><div class="wrap"><span>JM Creative Market — আপনার পণ্য, নতুন পরিচয়ে</span><span>WhatsApp: 01707071306</span></div></div>
